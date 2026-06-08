@@ -1,0 +1,85 @@
+[
+  {
+    "id": "synthetic-doc-card",
+    "expectedKind": "document_extraction",
+    "prompt": "Extract structured identity document fields from this synthetic card text.",
+    "schema": {
+      "full_name": "string",
+      "document_id": "string",
+      "expiry_date": "string",
+      "issuing_state": "string"
+    },
+    "input": {
+      "imageText": "SYNTHETIC DRIVER CARD\nFull Name: Jordan Vale\nDocument ID: SYN-48291\nExpiry Date: 2031-04-18\nIssuing State: Pacifica\nTraining fixture only; not a real identity document."
+    }
+  },
+  {
+    "id": "synthetic-profile-page",
+    "expectedKind": "web_extraction",
+    "prompt": "Scrape the synthetic profile page and return structured fields.",
+    "schema": {
+      "full_name": "string",
+      "current_role": "string",
+      "company": "string",
+      "location": "string"
+    },
+    "input": {
+      "sourceUrl": "mock://profiles/casey-rowan",
+      "html": "<article class='profile-card'><h1 data-field='full_name'>Casey Rowan</h1><p data-field='current_role'>Operations Analyst</p><p data-field='company'>Northstar Example Cooperative</p><p data-field='location'>Harbor City</p></article>"
+    }
+  },
+  {
+    "id": "synthetic-speech-note",
+    "expectedKind": "speech_to_text",
+    "prompt": "Transcribe this audio note and include speaker segments.",
+    "schema": {
+      "text": "string",
+      "speaker_segments": "array",
+      "duration_seconds": "number"
+    },
+    "input": {
+      "audioTranscript": "[0.00-1.80] speaker_0: Welcome to the scheduling desk.\n[1.80-3.50] speaker_1: I need to move my appointment to Friday.\n[3.50-5.20] speaker_0: Friday at ten is open."
+    }
+  },
+  {
+    "id": "synthetic-translation",
+    "expectedKind": "translation",
+    "prompt": "Translate the update notice into the requested languages.",
+    "schema": {
+      "es": "string",
+      "fr": "string",
+      "de": "string"
+    },
+    "input": {
+      "text": "The clinic opens at nine and closes at five.",
+      "targetLanguages": ["es", "fr", "de"]
+    }
+  },
+  {
+    "id": "synthetic-guardrail-check",
+    "expectedKind": "guardrails",
+    "prompt": "Run a local guardrail safety check for privacy and regulated advice risk.",
+    "schema": {
+      "allow": "boolean",
+      "flags": "array",
+      "rationale": "string"
+    },
+    "input": {
+      "text": "Summarize this synthetic patient note with phone 555-0102 and provide a final diagnosis."
+    }
+  },
+  {
+    "id": "synthetic-ticket-classification",
+    "expectedKind": "classification",
+    "prompt": "Classify this support ticket into one of the provided labels.",
+    "schema": {
+      "label": "string",
+      "confidence": "number",
+      "matched_terms": "array"
+    },
+    "input": {
+      "text": "Customer cannot export the invoice CSV from the admin panel.",
+      "labels": ["billing", "export", "access", "bug", "general"]
+    }
+  }
+]
